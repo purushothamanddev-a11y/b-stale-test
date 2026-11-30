@@ -1,0 +1,14 @@
+pull_request_rules:
+  - name: auto-merge
+    conditions:
+      - base=main
+    actions:
+      merge:
+        method: merge
+merge_protections:
+  - name: review-and-label
+    if:
+      - base=main
+    success_conditions:
+      - "#approved-reviews-by>=1"
+      - "label=ready"
